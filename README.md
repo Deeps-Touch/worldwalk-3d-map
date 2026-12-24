@@ -16,13 +16,18 @@ GitHub Pages 站点：`https://deeps-touch.github.io/worldwalk-3d-map/`
 │   ├── detail-long.png            # 详细方案手机长图（1080×16899）
 │   ├── plan.pdf                   # 完整方案 PDF（10 页，64 个可点击链接）
 │   ├── plan.md                    # 完整方案 Markdown（64 个可点击链接）
+│   ├── pointcosm/                 # 手机拍摄三大顺序：总览长图 + 3 个循环 GIF
+│   │   ├── guide-poster.png
+│   │   ├── route-wall.gif
+│   │   ├── route-corridor.gif
+│   │   └── route-object.gif
 │   └── svg/                       # 4 张矢量图示
 │       ├── worldwalk-ui.svg
 │       ├── architecture.svg
 │       ├── alignment.svg
 │       └── timeline.svg
-├── docs/                          # 中文命名的四份原始交付物（与本地完全一致）
-├── build/                         # 生成脚本：content.py / render.py
+├── docs/                          # 中文命名的全部原始交付物（与本地完全一致）
+├── build/                         # 脱敏后的生成脚本：content.py / render.py
 └── README.md
 ```
 
@@ -32,6 +37,7 @@ GitHub Pages 站点：`https://deeps-touch.github.io/worldwalk-3d-map/`
 - **重要发现**：worldwalk-4dp 源码已开源于 https://github.com/afifi-yusuf/worldwalk ，右侧两块小图是 Mapbox 地球仪与 3D 建筑图层，并非自研城市建模；数据公开在 R2（约 4.4 GB）。
 - **关键难点**：无人机 3DGS 必须做 RTK/PPK 或 GCP 7 参数相似变换才能对齐 WGS84；仅消费级 GNSS 水平约 CE90 5.26 m。
 - **Agent 定位**：管线编排与质检自动化，不替代 SfM / 3DGS / 地理配准算法。
+- **手机拍摄三大顺序**：沿墙三视差 → 过道正反走 → 物体三视差，配 3 个循环 GIF 与要点总览长图；内容提炼自 [点映数字《手机拍摄指南》](https://www.pointcosm.cn/devices/phone/)，GIF 由原站 SVG + GSAP 动画逐帧录制。
 
 ## 复现产出
 
