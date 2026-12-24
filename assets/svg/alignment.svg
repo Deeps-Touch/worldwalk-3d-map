@@ -1,0 +1,36 @@
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#38bdf8"/></marker>
+    <marker id="a2g" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#34d399"/></marker>
+    <marker id="a2y" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#fbbf24"/></marker>
+    <marker id="a2r" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#fb7185"/></marker>
+  </defs>
+  <rect x="300" y="12" width="360" height="58" rx="14" fill="#1d3557" stroke="#38bdf8" stroke-width="2"/>
+  <text x="480" y="50" text-anchor="middle" fill="#f8fbff" font-size="23" font-weight="800">无人机斜向航线采集（重叠 ≥80%）</text>
+  <line x1="480" y1="70" x2="480" y2="106" stroke="#38bdf8" stroke-width="2" marker-end="url(#a2)"/>
+  <polygon points="500,110 720,164 500,218 280,164" fill="#162a48" stroke="#fbbf24" stroke-width="2"/>
+  <text x="500" y="172" text-anchor="middle" fill="#fde68a" font-size="21" font-weight="700">有 RTK/PPK 且帧时间同步？</text>
+
+  <line x1="280" y1="164" x2="254" y2="164" stroke="#34d399" stroke-width="2" marker-end="url(#a2g)"/>
+  <text x="267" y="150" text-anchor="middle" fill="#6ee7b7" font-size="19" font-weight="700">是</text>
+  <rect x="24" y="116" width="226" height="96" rx="16" fill="#0f2a24" stroke="#34d399" stroke-width="2"/>
+  <text x="137" y="154" text-anchor="middle" fill="#6ee7b7" font-size="21" font-weight="800">直接建 ENU</text>
+  <text x="137" y="188" text-anchor="middle" fill="#cbd5e1" font-size="17">转 WGS84 · 厘米～分米</text>
+
+  <line x1="500" y1="218" x2="500" y2="258" stroke="#fbbf24" stroke-width="2" marker-end="url(#a2y)"/>
+  <text x="532" y="244" fill="#fbbf24" font-size="20" font-weight="700">否</text>
+  <polygon points="500,262 720,316 500,370 280,316" fill="#2a2210" stroke="#fbbf24" stroke-width="2"/>
+  <text x="500" y="324" text-anchor="middle" fill="#fde68a" font-size="21" font-weight="700">能布 ≥4 个已知 GCP？</text>
+
+  <line x1="280" y1="316" x2="254" y2="316" stroke="#fbbf24" stroke-width="2" marker-end="url(#a2y)"/>
+  <text x="267" y="302" text-anchor="middle" fill="#fbbf24" font-size="19" font-weight="700">是</text>
+  <rect x="24" y="268" width="226" height="96" rx="16" fill="#2a2210" stroke="#fbbf24" stroke-width="2"/>
+  <text x="137" y="306" text-anchor="middle" fill="#fcd34d" font-size="21" font-weight="800">7 参数相似变换</text>
+  <text x="137" y="340" text-anchor="middle" fill="#cbd5e1" font-size="19">p' = s·R·p + t</text>
+
+  <line x1="500" y1="370" x2="500" y2="410" stroke="#fb7185" stroke-width="2" marker-end="url(#a2r)"/>
+  <text x="532" y="396" fill="#fb7185" font-size="20" font-weight="700">否</text>
+  <rect x="280" y="414" width="656" height="88" rx="16" fill="#2b141d" stroke="#fb7185" stroke-width="2"/>
+  <text x="608" y="452" text-anchor="middle" fill="#fda4af" font-size="22" font-weight="800">仅作「概览层」，不要叠加高精底图</text>
+  <text x="608" y="484" text-anchor="middle" fill="#cbd5e1" font-size="19">消费级 GNSS 水平约 CE90 5.26 m，垂直 LE90 0.56 m</text>
+</svg>

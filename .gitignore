@@ -1,0 +1,22 @@
+# ---- 凭据 / 密钥 ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+*_secret*
+*_credential*
+secrets/
+credentials/
+
+# ---- 缓存 / 构建 ----
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/html/
+build/preview/
+build/site/
+last_run.txt
+last_region.txt

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#38bdf8"/></marker></defs>
+  <rect x="150" y="14" width="660" height="66" rx="16" fill="#102b47" stroke="#38bdf8" stroke-width="2"/>
+  <text x="480" y="56" text-anchor="middle" fill="#e0f2fe" font-size="24" font-weight="800">真值锚：WGS84 (EPSG:4326) + 局部 ENU 米制</text>
+  <!-- 三列 -->
+  <rect x="24" y="126" width="288" height="200" rx="18" fill="#111c34" stroke="#2a3d66" stroke-width="2"/>
+  <text x="168" y="164" text-anchor="middle" fill="#38bdf8" font-size="23" font-weight="800">① 360° 街景节点</text>
+  <text x="48" y="202" fill="#cbd5e1" font-size="19">全景相机 / 双鱼眼拼接</text>
+  <text x="48" y="236" fill="#cbd5e1" font-size="19">COLMAP 位姿 + 稀疏点云</text>
+  <text x="48" y="270" fill="#cbd5e1" font-size="19">Depth Anything V2 + 米制拟合</text>
+  <text x="48" y="304" fill="#7dd3fc" font-size="19">16bit 深度 PNG + graph.json</text>
+
+  <rect x="336" y="126" width="288" height="200" rx="18" fill="#111c34" stroke="#2a3d66" stroke-width="2"/>
+  <text x="480" y="164" text-anchor="middle" fill="#34d399" font-size="23" font-weight="800">② 无人机 3DGS</text>
+  <text x="360" y="202" fill="#cbd5e1" font-size="19">斜向 45–60° 航线 + RTK/GCP</text>
+  <text x="360" y="236" fill="#cbd5e1" font-size="19">COLMAP/ODM → 3DGS 训练</text>
+  <text x="360" y="270" fill="#cbd5e1" font-size="19">7 参数相似变换 → ENU → WGS84</text>
+  <text x="360" y="304" fill="#6ee7b7" font-size="19">.splat 分块 + transform.json</text>
+
+  <rect x="648" y="126" width="288" height="200" rx="18" fill="#111c34" stroke="#2a3d66" stroke-width="2"/>
+  <text x="792" y="164" text-anchor="middle" fill="#fbbf24" font-size="23" font-weight="800">③ 全景实时录像</text>
+  <text x="672" y="202" fill="#cbd5e1" font-size="19">360° 相机连续录制</text>
+  <text x="672" y="236" fill="#cbd5e1" font-size="19">HLS / MP4 切片 + GPX</text>
+  <text x="672" y="270" fill="#cbd5e1" font-size="19">时间戳 → 最近 place_id</text>
+  <text x="672" y="304" fill="#fcd34d" font-size="19">现场感浮层 + 点位同步</text>
+
+  <line x1="168" y1="80" x2="168" y2="122" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="80" x2="480" y2="122" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="792" y1="80" x2="792" y2="122" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="168" y1="326" x2="440" y2="378" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="480" y1="326" x2="480" y2="378" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="792" y1="326" x2="520" y2="378" stroke="#38bdf8" stroke-width="2"/>
+
+  <rect x="230" y="382" width="500" height="60" rx="16" fill="#1d3557" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="480" y="420" text-anchor="middle" fill="#f8fbff" font-size="23" font-weight="800">统一 place_id / lat / lon / alt / heading</text>
+
+  <rect x="24" y="484" width="288" height="106" rx="16" fill="#0f1b33" stroke="#2a3d66" stroke-width="2"/>
+  <text x="168" y="524" text-anchor="middle" fill="#e2e8f0" font-size="21" font-weight="700">主视图 A</text>
+  <text x="168" y="560" text-anchor="middle" fill="#94a3b8" font-size="19">Three.js 全景位移网格</text>
+  <rect x="336" y="484" width="288" height="106" rx="16" fill="#0f1b33" stroke="#2a3d66" stroke-width="2"/>
+  <text x="480" y="524" text-anchor="middle" fill="#e2e8f0" font-size="21" font-weight="700">主视图 B</text>
+  <text x="480" y="560" text-anchor="middle" fill="#94a3b8" font-size="19">3DGS Web 渲染器</text>
+  <rect x="648" y="484" width="288" height="106" rx="16" fill="#0f1b33" stroke="#2a3d66" stroke-width="2"/>
+  <text x="792" y="524" text-anchor="middle" fill="#e2e8f0" font-size="21" font-weight="700">浮层 C</text>
+  <text x="792" y="560" text-anchor="middle" fill="#94a3b8" font-size="19">VideoTexture 实时录像</text>
+  <line x1="480" y1="442" x2="480" y2="480" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

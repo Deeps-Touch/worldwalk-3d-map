@@ -1,0 +1,37 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="0.55" stop-color="#475569"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+    <linearGradient id="seam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity="0"/><stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="944" height="454" rx="24" fill="#0b1428" stroke="#2a3d66" stroke-width="2"/>
+  <text x="36" y="46" fill="#93c5fd" font-size="22" font-weight="700">worldwalk-4dp 界面拆解</text>
+  <!-- 主视图 -->
+  <rect x="34" y="66" width="596" height="366" rx="16" fill="url(#sky)" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M34 290 L120 250 L210 285 L320 220 L420 275 L540 230 L630 280 L630 432 L34 432 Z" fill="#16233c"/>
+  <rect x="34" y="66" width="596" height="366" rx="16" fill="url(#seam)"/>
+  <path d="M330 66 C 315 180, 350 290, 325 432" stroke="#34d399" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+  <rect x="56" y="88" width="330" height="42" rx="10" fill="#0b1428" fill-opacity="0.85"/>
+  <text x="72" y="117" fill="#e2e8f0" font-size="22" font-weight="700">主视图：360° 全景 + 多频段接缝融合</text>
+  <rect x="56" y="358" width="520" height="52" rx="10" fill="#0b1428" fill-opacity="0.85"/>
+  <text x="74" y="391" fill="#7dd3fc" font-size="21">转身 → 视觉相似街道 → 跨城（无几何视差）</text>
+  <!-- 右上地球仪 -->
+  <rect x="652" y="66" width="274" height="172" rx="16" fill="#0f1b33" stroke="#2a3d66" stroke-width="2"/>
+  <circle cx="789" cy="150" r="56" fill="#122c4a" stroke="#38bdf8" stroke-width="2"/>
+  <ellipse cx="789" cy="150" rx="26" ry="56" fill="none" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <line x1="733" y1="150" x2="845" y2="150" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <circle cx="804" cy="134" r="7" fill="#fbbf24"/>
+  <text x="672" y="222" fill="#e2e8f0" font-size="20" font-weight="700">右上：地球仪定位</text>
+  <!-- 右下 3D 建筑 -->
+  <rect x="652" y="256" width="274" height="176" rx="16" fill="#0f1b33" stroke="#2a3d66" stroke-width="2"/>
+  <g stroke="#7dd3fc" stroke-width="1.6" fill="#1e3a5f">
+    <polygon points="700,380 730,362 730,310 700,328"/>
+    <polygon points="730,362 760,380 760,328 730,310" fill="#17304f"/>
+    <polygon points="700,328 730,310 760,328 730,346" fill="#2b5a86"/>
+    <polygon points="768,392 804,372 804,292 768,312" fill="#224a73"/>
+    <polygon points="804,372 840,392 840,312 804,292" fill="#17304f"/>
+    <polygon points="768,312 804,292 840,312 804,332" fill="#2b5a86"/>
+    <polygon points="850,372 874,358 874,318 850,332" fill="#1e3a5f"/>
+    <polygon points="874,358 898,372 898,332 874,318" fill="#17304f"/>
+  </g>
+  <text x="672" y="416" fill="#e2e8f0" font-size="20" font-weight="700">右下：城市 3D 建筑</text>
+</svg>
