@@ -135,7 +135,7 @@ async function scene(s,pose){
   try{
     let viewer
     if(is3d){
-      const {mount}=await import('./threeview.js')
+      const {mount}=await import('./threeview.js?v=2')
       if(signal.aborted)return
       viewer=await mount(host,s,(n,t)=>{clearTimeout(slow);progress(n,t)},signal,manual)
     }else{

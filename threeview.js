@@ -10,7 +10,11 @@ import { attachWalk } from './vendor/atlas/walk.js';
 async function readFile(path, expected, notify, signal) {
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error('无法载入场景资源 HTTP ' + response.status);
-  const total = Number(response.headers.get('Content-Length')) || expected || 0;
+  // Pages may gzip binary files. Fetch returns decoded bytes but Content-Length
+  // measures the encoded response, so only use it for identity transfers.
+  const coding = response.headers.get('Content-Encoding');
+  const transfer = !coding || coding === 'identity' ? Number(response.headers.get('Content-Length')) : 0;
+  const total = expected || transfer || 0;
   if (!total || !response.body) {
     const data = new Uint8Array(await response.arrayBuffer());
     notify(data.length, data.length);
