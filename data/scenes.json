@@ -1,0 +1,398 @@
+[
+  {
+    "id": "p-20250823-183423",
+    "title": "天台晚霞",
+    "type": "pano",
+    "date": "2025-08-23",
+    "place": "南昌",
+    "location": [
+      28.6905779,
+      115.9445316
+    ],
+    "time": "18:34:23",
+    "group": "rooftop",
+    "label": "天台全景",
+    "src": "media/panos/p-20250823-183423.webp",
+    "cover": "media/covers/p-20250823-183423.webp",
+    "width": 7400,
+    "height": 3700,
+    "heading": -6,
+    "pitch": 4,
+    "fov": 51
+  },
+  {
+    "id": "guitar-pano58",
+    "title": "699 电吉他",
+    "type": "pano",
+    "date": "2026-12-27",
+    "place": "南昌 · 699",
+    "location": [
+      28.67050047,
+      115.93695958
+    ],
+    "time": "00:25:46",
+    "description": "无人机相对高度约 18.9 米。由同一机位的多张实拍照片拼接，天顶缺失部分经色彩延展处理。",
+    "group": "699",
+    "label": "18.9m 全景",
+    "src": "media/panos/guitar-pano58.jpg",
+    "cover": "media/covers/guitar-pano58.webp",
+    "width": 6144,
+    "height": 3072,
+    "heading": -3,
+    "pitch": -11,
+    "fov": 67
+  },
+  {
+    "id": "p-20261206-160813",
+    "title": "晴空与湖面",
+    "type": "pano",
+    "date": "2026-12-06",
+    "place": "南昌",
+    "location": [
+      28.7070456,
+      115.9289177
+    ],
+    "time": "16:08:13",
+    "src": "media/panos/p-20261206-160813.webp",
+    "cover": "media/covers/p-20261206-160813.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": 0,
+    "pitch": 2,
+    "fov": 62
+  },
+  {
+    "id": "torch-v11",
+    "title": "火炬广场",
+    "type": "splat",
+    "date": "2026-12-26",
+    "place": "南昌 · 火炬广场",
+    "location": [
+      28.6910533,
+      115.9441187
+    ],
+    "description": "保留 V1.0 的楼体、柱廊与树木，仅调整广场中央上方的低云。场景尺寸以台阶高度估算，碰撞范围经过简化。"
+  },
+  {
+    "id": "p-20221218-161806",
+    "title": "湖畔微光",
+    "type": "pano",
+    "date": "2022-12-18",
+    "place": "上饶",
+    "location": [
+      28.9138911,
+      117.6321132
+    ],
+    "time": "16:18:06",
+    "src": "media/panos/p-20221218-161806.webp",
+    "cover": "media/covers/p-20221218-161806.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": -36,
+    "pitch": 0,
+    "fov": 63
+  },
+  {
+    "id": "manshanyao-v12",
+    "title": "缦山谣露台",
+    "type": "splat",
+    "date": "2026-12-27",
+    "place": "南昌 · 缦山谣城市营地酒馆",
+    "location": [
+      28.662546,
+      115.8681473
+    ],
+    "description": "仅使用 Mini 3 的定时照片、视频帧与四组全景分片独立重建。适合观察屋顶、阶梯与营地全貌，近地细节有限。近景枝叶和桌椅可能模糊。下方原件链接为完整漫游视频。"
+  },
+  {
+    "id": "p-20230124-222157",
+    "title": "灯火广场",
+    "type": "pano",
+    "date": "2023-01-24",
+    "place": "上饶",
+    "location": [
+      28.939078,
+      117.5881989
+    ],
+    "time": "22:21:57",
+    "src": "media/panos/p-20230124-222157.webp",
+    "cover": "media/covers/p-20230124-222157.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": 21,
+    "pitch": 0,
+    "fov": 64
+  },
+  {
+    "id": "p-20221115-165928",
+    "title": "球场上空",
+    "type": "pano",
+    "date": "2022-11-15",
+    "place": "九江",
+    "location": [
+      29.2403427,
+      115.7641145
+    ],
+    "time": "16:59:28",
+    "group": "stadium",
+    "label": "球场全景",
+    "src": "media/panos/p-20221115-165928.webp",
+    "cover": "media/covers/p-20221115-165928.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": -38,
+    "pitch": 1,
+    "fov": 64
+  },
+  {
+    "id": "p-20221216-171451",
+    "title": "沿山的栈道",
+    "type": "photo",
+    "date": "2022-12-16",
+    "place": "上饶",
+    "location": [
+      28.9045625,
+      117.6385286
+    ],
+    "time": "17:14:51",
+    "src": "media/photos/p-20221216-171451.webp",
+    "cover": "media/covers/p-20221216-171451.webp",
+    "width": 2560,
+    "height": 1568
+  },
+  {
+    "id": "p-20221120-170147",
+    "title": "林间公路",
+    "type": "pano",
+    "date": "2022-11-20",
+    "place": "九江",
+    "location": [
+      29.2392428,
+      115.7654719
+    ],
+    "time": "17:01:47",
+    "src": "media/panos/p-20221120-170147.webp",
+    "cover": "media/covers/p-20221120-170147.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": 0,
+    "pitch": -3,
+    "fov": 64
+  },
+  {
+    "id": "p-20231209-150514-wide",
+    "title": "楼顶远眺 · 宽幅",
+    "type": "photo",
+    "date": "2023-12-09",
+    "place": "南昌",
+    "location": [
+      28.6937078,
+      115.8407337
+    ],
+    "time": "15:05:14",
+    "src": "media/photos/p-20231209-150514-wide.webp",
+    "cover": "media/covers/p-20231209-150514-wide.webp",
+    "width": 2560,
+    "height": 936
+  },
+  {
+    "id": "p-20230205-174245",
+    "title": "老街院落",
+    "type": "photo",
+    "date": "2023-02-05",
+    "place": "上饶",
+    "location": [
+      28.9161236,
+      117.6327452
+    ],
+    "time": "17:42:45",
+    "src": "media/photos/p-20230205-174245.webp",
+    "cover": "media/covers/p-20230205-174245.webp",
+    "width": 1846,
+    "height": 1406
+  },
+  {
+    "id": "p-20221118-195130",
+    "title": "雨夜广场",
+    "type": "pano",
+    "date": "2022-11-18",
+    "place": "九江",
+    "location": [
+      29.2418172,
+      115.7669197
+    ],
+    "time": "19:51:30",
+    "src": "media/panos/p-20221118-195130.webp",
+    "cover": "media/covers/p-20221118-195130.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": -10,
+    "pitch": 1,
+    "fov": 68
+  },
+  {
+    "id": "p-20230103-132050",
+    "title": "村口空地",
+    "type": "pano",
+    "date": "2023-01-03",
+    "place": "上饶",
+    "location": [
+      28.8946273,
+      117.5744912
+    ],
+    "time": "13:20:50",
+    "src": "media/panos/p-20230103-132050.webp",
+    "cover": "media/covers/p-20230103-132050.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": -2,
+    "pitch": 0,
+    "fov": 67
+  },
+  {
+    "id": "p-20240309-150326",
+    "title": "路口与远山",
+    "type": "pano",
+    "date": "2024-03-09",
+    "place": "江西",
+    "location": [
+      27.6100822,
+      115.7452354
+    ],
+    "time": "15:03:26",
+    "src": "media/panos/p-20240309-150326.webp",
+    "cover": "media/covers/p-20240309-150326.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": 0,
+    "pitch": -4,
+    "fov": 60
+  },
+  {
+    "id": "guitar-pano20",
+    "title": "699 电吉他",
+    "type": "pano",
+    "date": "2026-12-27",
+    "place": "南昌 · 699",
+    "location": [
+      28.67053158,
+      115.93688461
+    ],
+    "time": "00:11:42",
+    "description": "无人机相对高度约 39.3 米。由同一机位的多张实拍照片拼接，天顶缺失部分经色彩延展处理。",
+    "group": "699",
+    "label": "低空全景",
+    "src": "media/panos/guitar-pano20.jpg",
+    "cover": "media/covers/guitar-pano20.webp",
+    "width": 6144,
+    "height": 3072,
+    "heading": -5,
+    "pitch": -8,
+    "fov": 62
+  },
+  {
+    "id": "guitar-699",
+    "title": "699 电吉他",
+    "type": "splat",
+    "date": "2026-12-27",
+    "place": "南昌 · 699",
+    "location": [
+      28.6706873,
+      115.9368749
+    ],
+    "time": "00:18",
+    "description": "航拍实景以琴身正面为主。左右拖动查看正面弧线，步行模式为低机位外推，背后与近地细节缺少实拍覆盖。上方可切换两处全景。",
+    "group": "699",
+    "label": "3DGS 漫游"
+  },
+  {
+    "id": "guitar-mesh",
+    "title": "699 电吉他",
+    "type": "model",
+    "date": "2026-12-27",
+    "place": "南昌 · 699",
+    "location": [
+      28.6706873,
+      115.9368749
+    ],
+    "time": "00:18",
+    "description": "依据航拍影像制作的近地漫游模型。琴身、铺装、商铺与花坛为近似几何，周边远景经简化。点击步行可走近琴身。",
+    "group": "699",
+    "label": "三维模型"
+  },
+  {
+    "id": "p-20250829-183603",
+    "title": "暮光城市 · 宽幅",
+    "type": "photo",
+    "date": "2025-08-29",
+    "place": "南昌",
+    "location": [
+      28.6905826,
+      115.9445664
+    ],
+    "time": "18:36:03",
+    "group": "rooftop",
+    "label": "暮光宽幅",
+    "src": "media/photos/p-20250829-183603.webp",
+    "cover": "media/covers/p-20250829-183603.webp",
+    "width": 2560,
+    "height": 1089
+  },
+  {
+    "id": "p-20250829-183450",
+    "title": "天台小行星 · 方幅",
+    "type": "photo",
+    "date": "2025-08-29",
+    "place": "南昌",
+    "location": [
+      28.6906038,
+      115.944553
+    ],
+    "time": "18:34:50",
+    "group": "rooftop",
+    "label": "小行星",
+    "src": "media/photos/p-20250829-183450.webp",
+    "cover": "media/covers/p-20250829-183450.webp",
+    "width": 2000,
+    "height": 2000
+  },
+  {
+    "id": "p-20221120-172351",
+    "title": "红色跑道",
+    "type": "photo",
+    "date": "2022-11-20",
+    "place": "九江",
+    "location": [
+      29.2408933,
+      115.7629786
+    ],
+    "time": "17:23:51",
+    "group": "stadium",
+    "label": "红色跑道",
+    "src": "media/photos/p-20221120-172351.webp",
+    "cover": "media/covers/p-20221120-172351.webp",
+    "width": 2560,
+    "height": 641
+  },
+  {
+    "id": "p-20221120-170924",
+    "title": "暮色田径场",
+    "type": "pano",
+    "date": "2022-11-20",
+    "place": "九江",
+    "location": [
+      29.2400469,
+      115.7635369
+    ],
+    "time": "17:09:24",
+    "group": "stadium",
+    "label": "暮色全景",
+    "src": "media/panos/p-20221120-170924.webp",
+    "cover": "media/covers/p-20221120-170924.webp",
+    "width": 4096,
+    "height": 2048,
+    "heading": -80,
+    "pitch": -5,
+    "fov": 65
+  }
+]

@@ -2,347 +2,111 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>地球仪 + 3D 城市 + 街景 + 3DGS｜可行性与制作步骤</title>
-<meta name="description" content="参考 worldwalk-4dp，评估地球仪定位、OSM 3D 城市、360° 街景、无人机 3DGS 与实时录像融合的可行性，附完整操作流程、图示与可点击资源清单。">
-<style>
-:root{--bg:#080d1a;--bg2:#0d162a;--card:#111a30;--line:#243456;--tx:#e8eef9;--mut:#9fb0cc;
---cyan:#38bdf8;--green:#34d399;--amber:#fbbf24;--rose:#fb7185;--violet:#a78bfa;}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:50;background:rgba(8,13,26,.86);backdrop-filter:blur(14px);border-bottom:1px solid #1b2948}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font-weight:800;font-size:17px;color:#f8fbff;white-space:nowrap}
-.brand span{color:var(--cyan)}
-.nav-links{display:flex;gap:20px;flex-wrap:wrap}
-.nav-links a{color:#b7c6df;font-size:14px;font-weight:600}
-.nav-links a:hover{color:var(--cyan);text-decoration:none}
-.hero{padding:78px 0 56px;background:radial-gradient(760px 420px at 85% 0%,rgba(56,189,248,.18),transparent 70%),radial-gradient(600px 360px at 5% 40%,rgba(167,139,250,.13),transparent 70%)}
-.kicker{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:3px;margin-bottom:16px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.22;font-weight:800;letter-spacing:-1px}
-h1 .grad{background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;color:var(--mut);margin-top:20px;max-width:820px}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.badge{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #2b3c60;background:#131d35;color:#93c5fd}
-.badge.g{color:#6ee7b7;border-color:#1f5a4a;background:#0f2a26}
-.badge.a{color:#fcd34d;border-color:#6b5220;background:#2a2210}
-section{padding:46px 0;border-top:1px solid #14203a}
-h2{font-size:clamp(22px,3vw,30px);font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:10px}
-h2 i{font-style:normal;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#6366f1);display:inline-flex;align-items:center;justify-content:center;font-size:15px;color:#fff}
-.sub{color:#7f92b2;font-size:14px;margin-bottom:24px}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
-.card.hl{border-color:#2b6cb0;background:linear-gradient(135deg,#102744,#111a30 70%)}
-.card.ok{border-color:#1f6b54;background:linear-gradient(135deg,#0e2a24,#111a30 70%)}
-.card.warn{border-color:#8a5a1f;background:linear-gradient(135deg,#2b2111,#111a30 70%)}
-.card.bad{border-color:#8a3244;background:linear-gradient(135deg,#2b141d,#111a30 70%)}
-.card h3{font-size:17px;margin-bottom:10px;color:#f8fbff}
-.card p{font-size:14.5px;color:#c3d0e6}
-.c-green{color:var(--green)}.c-amber{color:var(--amber)}.c-rose{color:var(--rose)}.c-cyan{color:var(--cyan)}
-.diagram{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px;overflow:hidden}
-.diagram img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
-.diagram figcaption{font-size:13px;color:#7f92b2;text-align:center;margin-top:10px}
-.phases{display:grid;gap:14px}
-.phase{display:grid;grid-template-columns:54px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;align-items:start}
-.pnum{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#0284c7,#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff}
-.phase h3{font-size:17px;margin-bottom:4px}
-.phase .dur{font-size:12px;color:var(--cyan);font-weight:700;margin-left:8px}
-.phase p{font-size:14px;color:#c3d0e6}
-.kv{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.kv div{flex:1 1 220px;background:#0b1428;border:1px solid #1c2b4a;border-radius:10px;padding:9px 12px;font-size:13px;color:#dce7f9}
-.kv b{display:block;color:#7f92b2;font-size:11px;font-weight:600;margin-bottom:2px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.shot{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.shot .thumb{height:430px;overflow:hidden;cursor:zoom-in;position:relative;background:#080f1f;border-bottom:1px solid var(--line)}
-.shot .thumb img{width:100%;height:auto;display:block}
-.shot .thumb::after{content:"点击放大 / 长按保存";position:absolute;bottom:12px;right:12px;background:rgba(8,13,26,.86);border:1px solid #2b3c60;color:#a5d8ff;font-size:12px;padding:5px 11px;border-radius:999px}
-.shot .info{padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:10px}
-.shot h3{font-size:17px}
-.shot p{font-size:13.5px;color:var(--mut)}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:8px 15px;border-radius:10px;border:1px solid #2b3c60;background:#13203c;color:#dbeafe;cursor:pointer;transition:.15s}
-.btn:hover{border-color:var(--cyan);color:#fff;text-decoration:none;background:#1a2c52}
-.btn.pri{background:linear-gradient(135deg,#0284c7,#4f46e5);border-color:transparent;color:#fff}
-pre{background:#080f1f;border:1px solid #213257;border-radius:12px;padding:16px;overflow-x:auto;font-family:Consolas,"Microsoft YaHei",monospace;font-size:12.5px;line-height:1.65;color:#a5d8ff;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-th,td{border:1px solid #223154;padding:9px 11px;text-align:left;vertical-align:top}
-th{background:#182647;color:#93c5fd}
-td{color:#c8d5e9}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters button{font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #2b3c60;background:#111a30;color:#a9b8d2;cursor:pointer}
-.filters button.on{background:#0e7490;border-color:#22d3ee;color:#fff}
-.links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.lbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.lbox h4{font-size:14px;color:var(--cyan);margin-bottom:8px}
-.lbox a{display:block;font-size:13px;padding:5px 0;border-bottom:1px solid #1c2a47}
-.lbox a:last-child{border-bottom:0}
-.lbox small{color:#6f84a8;display:block;font-size:11.5px}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(4,8,18,.96);display:none;flex-direction:column}
-.modal.open{display:flex}
-.modal .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #223154;font-size:14px;color:#cbd5e1}
-.modal .bar a{font-weight:700}
-.modal .body{flex:1;overflow:auto;display:flex;justify-content:center;padding:16px}
-.modal .body img{max-width:1080px;width:100%;height:auto;display:block;border-radius:10px}
-.close{background:#1e293b;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
-footer{padding:36px 0 52px;border-top:1px solid #14203a;color:#7f92b2;font-size:13px;text-align:center}
-#top{position:fixed;right:20px;bottom:22px;z-index:40;background:#13203c;border:1px solid #2b3c60;color:var(--cyan);border-radius:50%;width:42px;height:42px;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:18px}
-.pink{color:#ff5c84}
-.gifgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-.gifcard{background:var(--card);border:1px solid #3a2a44;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.gifcard img{width:100%;height:auto;display:block;background:#eef4f8}
-.gifcard .gbody{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
-.gifcard h3{font-size:16px}
-.gifcard p{font-size:13px;color:var(--mut)}
-.gifcard .btnrow{margin-top:auto}
-.poster-card{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.poster-card .thumb{height:520px;overflow:hidden;cursor:zoom-in;border-radius:12px;border:1px solid #3a2a44;background:#080f1f}
-.poster-card .thumb img{width:100%;height:auto;display:block}
-@media(max-width:820px){.g3,.g2,.gallery,.links,.gifgrid,.poster-card{grid-template-columns:1fr}.nav-links{display:none}.hero{padding:52px 0 40px}.shot .thumb{height:340px}.poster-card .thumb{height:420px}}
-</style>
-</head>
-<body>
-<nav><div class="wrap">
-  <div class="brand">🌍 <span>世界漫游 3D 地图</span> · 可行性手册</div>
-  <div class="nav-links">
-    <a href="#overview">概览</a><a href="#diagrams">图示</a><a href="#workflow">操作流程</a>
-    <a href="#phone-guide" style="color:#ff8faa">手机拍摄</a><a href="#posters">手机长图</a>
-    <a href="#method">制作方法</a><a href="#links">资源链接</a>
-  </div>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-  <div class="kicker">FEASIBILITY &amp; IMPLEMENTATION BLUEPRINT · 2026-12-24</div>
-  <h1>地球仪 · 3D 城市<br><span class="grad">街景 + 3DGS 交互地图</span></h1>
-  <p class="lead">参考 <a href="https://worldwalk-4dp.pages.dev/" target="_blank" rel="noopener">worldwalk-4dp</a>，把「地球仪定位、城市 3D 体块、360° 街景、无人机高斯泼溅、全景实时录像」放进同一个交互界面。本页收录可行性分级、完整操作流程、矢量图示、手机长图与全部已核实链接。</p>
-  <div class="badges"><span class="badge g">整体可行</span><span class="badge a">7 天出 MVP</span><span class="badge">38 个已核实链接</span><span class="badge">手机长图可保存</span></div>
-</div></header>
-
-<main class="wrap">
-<section id="overview">
-  <h2><i>01</i> 一句话结论</h2>
-  <p class="sub">先给判断，再给路径</p>
-  <div class="card hl" style="margin-bottom:16px">
-    <h3><span class="c-cyan">可行</span>，但不是「视频丢给 Agent 一键出片」</h3>
-    <p>正确路径是：<strong>开源底座 + 三条采集管线 + 统一地理锚点 + Agent 编排 + 人工质检</strong>。目前不存在「GPT6.3A」这类一键生成地理对齐 3DGS 的模型；Agent 负责串联工具，3D 重建与地理配准仍依赖专门算法。</p>
-  </div>
-  <div class="card ok" style="margin-bottom:16px">
-    <h3><span class="c-green">●</span> 关键发现：worldwalk 源码已开源</h3>
-    <p>右侧两块小图并不是自研城市建模，而是 <a href="https://www.mapbox.com/" target="_blank" rel="noopener">Mapbox</a> 的<strong>地球仪投影 + 3D 建筑图层</strong>；主视图是 Mapillary 360° 全景，用 CLIP + DINOv2 找视觉相似接缝、多频段融合实现「转身跨城」。源码在 <a href="https://github.com/afifi-yusuf/worldwalk" target="_blank" rel="noopener">afifi-yusuf/worldwalk</a>，数据公开在 R2（约 4.4 GB），三条命令即可本地跑起来。</p>
-  </div>
-  <div class="grid g3">
-    <div class="card ok"><h3 class="c-green">✓ 成熟可直接用</h3><p>地球仪定位<br>OSM / Mapbox 3D 建筑<br>360° 节点街景<br>全景录像浮层<br>地图内嵌全景过渡</p></div>
-    <div class="card warn"><h3 class="c-amber">△ 需工程集成</h3><p>无人机斜向 3DGS<br>RTK / GCP 地理配准<br>三视图共享相机<br>分块 LOD 与移动端性能</p></div>
-    <div class="card bad"><h3 class="c-rose">✕ 不要指望</h3><p>Agent 一键从视频生成地理对齐 3DGS<br>自动判定残差与接缝质量</p></div>
-  </div>
-</section>
-
-<section id="diagrams">
-  <h2><i>02</i> 四张核心图示</h2>
-  <p class="sub">点击任意图示可放大查看；矢量 SVG 无损清晰</p>
-  <div class="diagram"><img src="assets/svg/worldwalk-ui.svg" alt="worldwalk 界面拆解" data-zoom="assets/svg/worldwalk-ui.svg" data-title="图 1｜worldwalk-4dp 界面拆解"><figcaption>图 1｜worldwalk-4dp 界面拆解：主视图为全景接缝融合，右侧两块小图是 Mapbox 地球仪与 3D 建筑</figcaption></div>
-  <div class="diagram"><img src="assets/svg/architecture.svg" alt="总体架构" data-zoom="assets/svg/architecture.svg" data-title="图 2｜三条数据管线合流架构"><figcaption>图 2｜三条管线以 WGS84 / ENU 为唯一真值锚，汇入统一前端相机状态机</figcaption></div>
-  <div class="diagram"><img src="assets/svg/alignment.svg" alt="3DGS 对齐决策树" data-zoom="assets/svg/alignment.svg" data-title="图 3｜3DGS 地理对齐决策树"><figcaption>图 3｜3DGS 如何对齐 GPS：RTK/PPK、GCP 相似变换与消费级 GPS 的精度分层</figcaption></div>
-  <div class="diagram"><img src="assets/svg/timeline.svg" alt="7 天 MVP 时间线" data-zoom="assets/svg/timeline.svg" data-title="图 4｜7 天 MVP 时间线"><figcaption>图 4｜7 天最小闭环：1 城 · 200 m 街道 · 10 节点 · 1 街区 3DGS · 1 段全景录像</figcaption></div>
-</section>
-
-<section id="workflow">
-  <h2><i>03</i> 操作流程：6 个阶段</h2>
-  <p class="sub">按依赖顺序执行，每阶段都有明确验收物</p>
-  <div class="phases"><div class="phase"><div class="pnum">0</div><div>
-        <h3>复刻参考站，先跑通交互<span class="dur">1–2 天</span></h3>
-        <p>clone → npm install → share-data.mjs pull (4.4GB) → npm run dev；不依赖 Token 可改用 MapLibre + osm2threejs。</p>
-        <div class="kv"><div><b>工具 / 输入</b>worldwalk 源码 / MapLibre globe / osm2threejs</div><div><b>阶段产出 / 验收</b>地球仪 + 3D 建筑 + 全景联动原型</div></div>
-        </div></div><div class="phase"><div class="pnum">1</div><div>
-        <h3>锁定采集规范与数据契约<span class="dur">0.5–1 天</span></h3>
-        <p>先定 WGS84 / ENU、真北朝向与精度标签；三条管线都按同一份 place_id 输出，避免事后返工。</p>
-        <div class="kv"><div><b>工具 / 输入</b>目标街道、采样间距 8–15 m、place.json schema</div><div><b>阶段产出 / 验收</b>用占位图 + 真经纬度跑通前端加载</div></div>
-        </div></div><div class="phase"><div class="pnum">2</div><div>
-        <h3>360° 街景 + 深度视差<span class="dur">2–5 天</span></h3>
-        <p>单目深度用 SfM 稀疏点 RANSAC 拟合到米制；Three.js 位移网格实现近大远小的视差平移。</p>
-        <div class="kv"><div><b>工具 / 输入</b>全景相机 / COLMAP / Depth Anything V2</div><div><b>阶段产出 / 验收</b>全景 JPG + 16bit 深度 PNG + graph.json</div></div>
-        </div></div><div class="phase"><div class="pnum">3</div><div>
-        <h3>无人机斜向 3DGS + GPS 对齐<span class="dur">3–7 天</span></h3>
-        <p>GCP 求 7 参数相似变换 → ENU → WGS84；按 100–200 m 切片 + LOD，手机端按需加载。</p>
-        <div class="kv"><div><b>工具 / 输入</b>斜向 45–60° 航线 / RTK 或 GCP / 3DGS</div><div><b>阶段产出 / 验收</b>.splat 分块 + transform.json（附残差报告）</div></div>
-        </div></div><div class="phase"><div class="pnum">4</div><div>
-        <h3>Agent 编排 + 人工质量门控<span class="dur">贯穿全程</span></h3>
-        <p>Agent 负责抽帧、调 SfM/深度/3DGS、坐标换算；人负责 GCP、尺度抽检、接缝与残差验收。</p>
-        <div class="kv"><div><b>工具 / 输入</b>pipeline.yaml / CLI 脚本 / schema 校验</div><div><b>阶段产出 / 验收</b>可重复执行的流水线 + 质检报告</div></div>
-        </div></div><div class="phase"><div class="pnum">5</div><div>
-        <h3>前端融合、移动端优化与发布<span class="dur">3–7 天</span></h3>
-        <p>底部模式条切换 360/3DGS/实时录像；右上地球仪 + 右下 3D 建筑同步；静态托管 + 对象存储。</p>
-        <div class="kv"><div><b>工具 / 输入</b>Three.js + GaussianSplats3D + VideoTexture</div><div><b>阶段产出 / 验收</b>手机可打开的三模式交互站点</div></div>
-        </div></div></div>
-</section>
-
-<section id="phone-guide">
-  <h2><i>04</i> 手机拍摄三大顺序（动态演示）</h2>
-  <p class="sub">内容提炼自 <a href="https://www.pointcosm.cn/devices/phone/" target="_blank" rel="noopener">点映数字《手机拍摄指南》</a>；三段路线动画按原站逐帧录制为 GIF，可直接播放演示</p>
-  <div class="card hl" style="margin-bottom:18px">
-    <h3><span class="pink">核心原则：</span>全程竖拍 · 高 / 中 / 低三视差 · 室内建议 0.5X</h3>
-    <p>竖拍完成高、中、低三个视差，可获得更高的画面重叠度；先沿墙完成三遍，再在过道正反走，最后环绕单个物体。</p>
-  </div>
-
-  <div class="gifgrid">
-    <div class="gifcard">
-      <img src="assets/pointcosm/route-wall.gif" alt="沿墙三视差动态演示" data-zoom="assets/pointcosm/route-wall.gif" data-title="顺序 1｜沿墙三视差">
-      <div class="gbody">
-        <h3><span class="pink">01</span> 沿墙三视差 <small style="color:#8fa5c8;font-weight:600">高、中、低各走一遍</small></h3>
-        <p>背靠墙慢走；高位向下 30°、中位朝前、低位向上 30°，镜头持续覆盖空间内部。</p>
-        <div class="btnrow"><a class="btn pri" href="assets/pointcosm/route-wall.gif" download>下载 GIF</a><button class="btn" data-zoom="assets/pointcosm/route-wall.gif" data-title="顺序 1｜沿墙三视差">放大播放</button></div>
-      </div>
-    </div>
-    <div class="gifcard">
-      <img src="assets/pointcosm/route-corridor.gif" alt="过道正反走动态演示" data-zoom="assets/pointcosm/route-corridor.gif" data-title="顺序 2｜过道正反走">
-      <div class="gbody">
-        <h3><span class="pink">02</span> 过道正反走 <small style="color:#8fa5c8;font-weight:600">每个视差都要往返</small></h3>
-        <p>同一条过道按高、中、低分别拍摄；每个高度完成去程和回程，转弯时比直线更慢。</p>
-        <div class="btnrow"><a class="btn pri" href="assets/pointcosm/route-corridor.gif" download>下载 GIF</a><button class="btn" data-zoom="assets/pointcosm/route-corridor.gif" data-title="顺序 2｜过道正反走">放大播放</button></div>
-      </div>
-    </div>
-    <div class="gifcard">
-      <img src="assets/pointcosm/route-object.gif" alt="物体三视差动态演示" data-zoom="assets/pointcosm/route-object.gif" data-title="顺序 3｜物体三视差">
-      <div class="gbody">
-        <h3><span class="pink">03</span> 物体三视差 <small style="color:#8fa5c8;font-weight:600">高、中、低各环绕一圈</small></h3>
-        <p>保持拍摄距离，高、中、低分别环绕单个物体一圈；镜头始终朝向物体。</p>
-        <div class="btnrow"><a class="btn pri" href="assets/pointcosm/route-object.gif" download>下载 GIF</a><button class="btn" data-zoom="assets/pointcosm/route-object.gif" data-title="顺序 3｜物体三视差">放大播放</button></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="poster-card" style="margin-top:20px">
-    <div class="card">
-      <h3>三大顺序 · 要点总览长图</h3>
-      <p style="margin-top:8px">把三大顺序的路线图、拍摄高度、相机设置、移动速度、严禁变焦与拍完自检合成一张手机竖图，适合现场对照或转发保存。</p>
-      <div class="btnrow" style="margin-top:14px"><a class="btn pri" href="assets/pointcosm/guide-poster.png" download>下载 PNG</a><button class="btn" data-zoom="assets/pointcosm/guide-poster.png" data-title="手机拍摄三大顺序 · 要点总览">全屏查看</button></div>
-      <div style="margin-top:16px">
-        <h3 style="font-size:15px;margin-bottom:8px">三个拍摄高度</h3>
-        <table><tr><th>高</th><td>举过头顶，竖拍，向下倾斜约 30°</td></tr>
-        <tr><th>中</th><td>胸前位置，竖拍，朝前覆盖墙面与通行区</td></tr>
-        <tr><th>低</th><td>胯部位置，竖拍，向上仰约 30°</td></tr></table>
-      </div>
-    </div>
-    <div class="thumb"><img src="assets/pointcosm/guide-poster.png" alt="三大顺序要点总览长图" data-zoom="assets/pointcosm/guide-poster.png" data-title="手机拍摄三大顺序 · 要点总览"></div>
-  </div>
-
-  <div class="grid g3" style="margin-top:16px">
-    <div class="card"><h3 style="color:var(--cyan)">相机设置</h3><p>曝光自动 · 白平衡自动 · 室内建议 0.5X · 全程竖拍；开拍前一次设置，拍摄中保持不变。</p></div>
-    <div class="card"><h3 style="color:var(--green)">移动速度</h3><p>直线慢速、转弯更慢；手机方向与视角保持稳定，运动模糊可能导致训练失败。</p></div>
-    <div class="card bad"><h3 style="color:var(--rose)">严禁变焦 + 拍完自检</h3><p>不缩放、不切倍率、不换镜头；拍完完整播放并随机暂停检查清晰度，模糊就重拍。</p></div>
-  </div>
-</section>
-
-<section id="posters">
-  <h2><i>05</i> 手机长图与文档下载</h2>
-  <p class="sub">两张竖版长图专为手机阅读排版，点击可放大、长按可保存；PDF 与 Markdown 中全部链接可直接点击</p>
-  <div class="gallery">
-    <div class="shot">
-      <div class="thumb"><img src="assets/workflow-long.png" alt="操作流程长图" data-zoom="assets/workflow-long.png" data-title="01｜操作流程长图"></div>
-      <div class="info"><h3>01 · 操作流程长图</h3><p>1080 × 8068 px · 结论、可行性分级、worldwalk 界面拆解、架构图、6 阶段流程、GPS 对齐决策树、7 天 MVP 时间线。</p>
-      <div class="btnrow"><a class="btn pri" href="assets/workflow-long.png" download>下载 PNG</a><button class="btn" data-zoom="assets/workflow-long.png" data-title="01｜操作流程长图">全屏查看</button></div></div>
-    </div>
-    <div class="shot">
-      <div class="thumb"><img src="assets/detail-long.png" alt="详细方案长图" data-zoom="assets/detail-long.png" data-title="02｜详细方案长图"></div>
-      <div class="info"><h3>02 · 详细方案长图</h3><p>1080 × 16899 px · 可行性分级表、数据契约 JSON、采集参数、Agent 分工、设备成本、八坑与 38 个链接清单。</p>
-      <div class="btnrow"><a class="btn pri" href="assets/detail-long.png" download>下载 PNG</a><button class="btn" data-zoom="assets/detail-long.png" data-title="02｜详细方案长图">全屏查看</button></div></div>
-    </div>
-  </div>
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card"><h3>📄 PDF 完整方案</h3><p>10 页 A4，含 4 张矢量图示与 <strong>64 个可点击链接注释</strong>。</p><div class="btnrow" style="margin-top:12px"><a class="btn pri" href="assets/plan.pdf" download>下载 PDF</a><a class="btn" href="assets/plan.pdf" target="_blank">在线打开</a></div></div>
-    <div class="card"><h3>✍️ Markdown 源文件</h3><p>完整文字与 64 处可点击链接，方便二次编辑或导入笔记软件。</p><div class="btnrow" style="margin-top:12px"><a class="btn pri" href="assets/plan.md" download>下载 MD</a><a class="btn" href="assets/plan.md" target="_blank">查看原文</a></div></div>
-    <div class="card"><h3>📦 原始交付物</h3><p>中文命名的四份原始文件均保存在仓库 <code>docs/</code> 目录，与本地一致。</p><div class="btnrow" style="margin-top:12px"><a class="btn" href="docs/" target="_blank">浏览 docs/</a></div></div>
-  </div>
-</section>
-
-<section id="method">
-  <h2><i>06</i> 制作方法（本套产出如何生成）</h2>
-  <p class="sub">从一份内容源同时产出 Markdown、两张手机长图、可点击 PDF 与本网站</p>
-  <div class="card">
-    <h3>1. 内容单一来源</h3>
-    <p>所有文字、可行性数据、流程阶段与已核实链接集中写在 <code>build/content.py</code>，长图、PDF、Markdown 与本站共用同一份事实，避免多处改稿不一致。外链逐条做 HTTP 200 校验，未核实到的 <code>vr-streetview</code> 不虚构地址。</p>
-  </div>
-  <div class="card">
-    <h3>2. 矢量图示 + 手机长图渲染</h3>
-    <p>4 张 SVG 图示由 <code>build/render.py</code> 生成（worldwalk 界面拆解、三管线合流架构、3DGS 对齐决策树、7 天时间线）；长图按 1080 px 竖屏、适合手机阅读的字号排版，用 Chrome + Playwright 渲染。</p>
-    <pre># 生成 Markdown
-python build/content.py
-# 生成两张长图 + 含可点击链接的 PDF + 4 张独立 SVG
-python build/render.py
-# 组装 GitHub Pages 站点暂存目录
-python build/site.py</pre>
-    <p style="margin-top:8px;color:#7f92b2;font-size:13px">⚠️ 关键经验：Chrome 全页截图超过 16384 px 会重复渲染顶部，因此长图采用「分片滚动截图 + PIL 拼接」；PDF 用 Chrome 打印引擎生成，保留 <code>&lt;a href&gt;</code> 为可点击注释（已验证 64 个）。</p>
-  </div>
-  <div class="card">
-    <h3>3. 上传到 GitHub 与开启 GitHub Pages</h3>
-    <p>通过 GitHub REST Git Data API 一次提交完成（Blobs → Tree → Commit → Ref），仓库 <code>Deeps-Touch/worldwalk-3d-map</code> 的 <code>main</code> 分支根目录即站点内容，Pages 设置为「Deploy from a branch / main / root」。</p>
-    <pre>curl -X POST https://api.github.com/repos/Deeps-Touch/worldwalk-3d-map/pages \
-  -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
-  -d '{"source":{"branch":"main","path":"/"}}'</pre>
-  </div>
-  <div class="card">
-    <h3>4. 手机拍摄三大顺序 GIF 的录制方法</h3>
-    <p>原站三段路线演示是内联 SVG + GSAP 驱动的，没有现成 GIF。用 Playwright 加载原页面时拦截动画脚本并暴露 GSAP 实例，禁用自动轮播，再对每条路线的 3 个高度标记逐帧 <code>progress(0→1)</code> 定点驱动、截图 64 帧，最后用 Pillow 统一调色板合成循环 GIF（760×490，约 7 秒一轮）。总览长图则嵌入三段路线的关键帧并汇总全部文字要点。</p>
-    <pre>python build/capture_pointcosm.py    # 逐帧驱动 GSAP → 3 个 GIF
-python build/pointcosm_poster.py     # 生成三大顺序要点总览长图
-python build/site.py                 # 组装包含新内容的站点目录</pre>
-  </div>
-</section>
-
-<section id="links">
-  <h2><i>07</i> 项目与工具链接清单</h2>
-  <p class="sub">38 个链接全部已核实可访问，点击直接打开</p>
-  <div class="filters">
-    <button class="on" data-cat="all">全部</button>
-    <button data-cat="参考站点">参考站点</button><button data-cat="地图与地球仪">地图与地球仪</button>
-    <button data-cat="城市 3D 底图">OSM 3D</button><button data-cat="街景与深度">街景与深度</button>
-    <button data-cat="无人机与 3DGS">无人机与 3DGS</button><button data-cat="采集与平台参照">采集平台</button>
-    <button data-cat="商业效果参照">商业参照</button>
-  </div>
-  <div class="links"><div class="lbox" data-cat="参考站点"><h4>参考站点</h4><a href="https://worldwalk-4dp.pages.dev/" target="_blank" rel="noopener">worldwalk-4dp 在线体验<small>巴黎→京都式跨城平滑转身，右侧双小图是地图面板</small></a><a href="https://github.com/afifi-yusuf/worldwalk" target="_blank" rel="noopener">worldwalk 完整源码<small>CS 180/280A 项目，含数据管线 scripts/ 与 viewer src/</small></a><a href="https://worldwalk-4dp.pages.dev/?from=Paris&amp;to=Kyoto" target="_blank" rel="noopener">worldwalk 直达链接示例<small>可直接观察地球仪 + 城市 3D 面板联动</small></a><a href="https://pub-e5f32eeee60c4e7991820d414589e272.r2.dev/web/files.txt" target="_blank" rel="noopener">worldwalk 数据集清单<small>R2 公开数据，约 4.4 GB，无需账号即可 pull</small></a></div><div class="lbox" data-cat="地图与地球仪"><h4>地图与地球仪</h4><a href="https://github.com/maplibre/maplibre-gl-js" target="_blank" rel="noopener">MapLibre GL JS<small>开源地图引擎，可自托管，支持 globe 投影</small></a><a href="https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/#setprojection" target="_blank" rel="noopener">MapLibre setProjection API<small>切换 globe / mercator 投影的官方接口</small></a><a href="https://www.mapbox.com/" target="_blank" rel="noopener">Mapbox GL JS<small>worldwalk 实际使用的底图服务，含 3D 建筑与地球仪</small></a><a href="https://clement-igonet.github.io/maplibre-gl-photosphere/docs/street-view.html" target="_blank" rel="noopener">maplibre-gl-photosphere Demo<small>全景嵌在地图矢量层之上，共享相机飞行过渡</small></a><a href="https://github.com/clement-igonet/maplibre-gl-photosphere" target="_blank" rel="noopener">maplibre-gl-photosphere 源码<small>自定义图层 + 片元着色器，不依赖 Three.js</small></a></div><div class="lbox" data-cat="城市 3D 底图"><h4>城市 3D 底图</h4><a href="https://github.com/YusufEminoglu/osm2threejs" target="_blank" rel="noopener">osm2threejs<small>纯 Python 从 OSM 生成 Three.js HTML / glTF / GLB / 3D GeoJSON</small></a><a href="https://geophilo.com/osm2threejs/" target="_blank" rel="noopener">osm2threejs 交互手册<small>按地名或边界框直接生成 3D 城市</small></a><a href="https://osm2world.org/" target="_blank" rel="noopener">OSM2World 官网<small>支持 250+ OSM 标签、PBR 材质、LOD，导出 glTF/GLB/OBJ</small></a><a href="https://github.com/Tordanik/OSM2World" target="_blank" rel="noopener">OSM2World 源码<small>LGPL-3.0，桌面 / CLI / JVM / Web 库</small></a><a href="https://www.osm2world.org/docs/library-web/" target="_blank" rel="noopener">OSM2World Web 库文档<small>浏览器端直接把 OSM JSON 转成 3D 网格</small></a></div><div class="lbox" data-cat="街景与深度"><h4>街景与深度</h4><a href="https://github.com/colmap/colmap" target="_blank" rel="noopener">COLMAP<small>SfM / MVS，输出相机位姿与稀疏点云</small></a><a href="https://github.com/DepthAnything/Depth-Anything-V2" target="_blank" rel="noopener">Depth Anything V2<small>单目深度估计，用于生成全景深度图</small></a><a href="https://github.com/isl-org/MiDaS" target="_blank" rel="noopener">MiDaS<small>单目深度估计经典方案</small></a><a href="https://github.com/mrdoob/three.js/blob/master/examples/webxr_vr_panorama_depth.html" target="_blank" rel="noopener">Three.js 全景深度官方示例<small>位移网格 + 深度图实现视差的参考实现</small></a><a href="https://github.com/HugoStrasser/pano2depth" target="_blank" rel="noopener">pano2depth<small>Windows 工具：普通全景图自动生成深度图与立体全景</small></a><a href="https://github.com/nicepkg/vr360" target="_blank" rel="noopener">nicepkg/vr360<small>JSON 驱动的 Three.js 全景库，热点与节点漫游快速搭建</small></a></div><div class="lbox" data-cat="无人机与 3DGS"><h4>无人机与 3DGS</h4><a href="https://github.com/OpenDroneMap/ODM" target="_blank" rel="noopener">OpenDroneMap<small>无人机影像摄影测量、点云与网格重建</small></a><a href="https://arxiv.org/abs/2308.04079" target="_blank" rel="noopener">3DGS 原始论文 (SIGGRAPH 2023)<small>Kerbl 等，实时辐射场渲染</small></a><a href="https://github.com/graphdeco-inria/gaussian-splatting" target="_blank" rel="noopener">3DGS 官方代码<small>作者实现，需要 CUDA GPU</small></a><a href="https://github.com/nerfstudio-project/gsplat" target="_blank" rel="noopener">gsplat<small>高效可缩放高斯泼溅训练库</small></a><a href="https://github.com/mkkellogg/GaussianSplats3D" target="_blank" rel="noopener">GaussianSplats3D<small>Three.js 生态的浏览器端 3DGS 渲染器</small></a><a href="https://github.com/playcanvas/supersplat" target="_blank" rel="noopener">SuperSplat<small>PlayCanvas 的 3DGS 编辑与查看器，支持压缩与分块</small></a><a href="https://github.com/antimatter15/splat" target="_blank" rel="noopener">antimatter15/splat<small>轻量 Web 3DGS 查看器原型</small></a><a href="https://argus-paper.realsee.ai/" target="_blank" rel="noopener">如视 Argus 论文<small>ECCV 2026：全景图直接预测位姿与度量深度，可替代部分 SfM</small></a></div><div class="lbox" data-cat="采集与平台参照"><h4>采集与平台参照</h4><a href="https://github.com/mapilio/platform" target="_blank" rel="noopener">Mapilio platform<small>MIT：地图 + 360° 街景 + 无人机演示，多层架构参考</small></a><a href="https://dev.mapilio.com/" target="_blank" rel="noopener">Mapilio 在线 Demo<small>可体验 360° 步行、地图联动与无人机图层</small></a><a href="https://github.com/mapilio/mobile-apps" target="_blank" rel="noopener">Mapilio mobile-apps<small>Apache-2.0：GPS 街景采集 App 源码</small></a><a href="https://github.com/mapilio/mapilio-kit" target="_blank" rel="noopener">Mapilio Kit<small>MIT：GoPro / 360° 视频抽帧 + GPX 地理标记 CLI</small></a><a href="https://panoramax.fr/" target="_blank" rel="noopener">Panoramax<small>联邦式开源街景影像公共库</small></a><a href="https://github.com/clement-igonet/maplibre-gl-panoramax" target="_blank" rel="noopener">maplibre-gl-panoramax<small>在 MapLibre 中浏览 Panoramax 街景目录</small></a><a href="https://github.com/sk-zk/streetlevel" target="_blank" rel="noopener">streetlevel<small>Python 抓取街景全景与深度元数据</small></a><a href="https://github.com/Mapillary/OpenSfM" target="_blank" rel="noopener">OpenSfM<small>Mapillary 开源 SfM 管线</small></a></div><div class="lbox" data-cat="商业效果参照"><h4>商业效果参照</h4><a href="https://720yun.com/" target="_blank" rel="noopener">720云<small>国内全景漫游与热点编辑平台</small></a><a href="https://www.realsee.com/" target="_blank" rel="noopener">如视 VR<small>商业 3D/VR 漫游，激光扫描与全景生成</small></a></div></div>
-  <div class="card warn" style="margin-top:16px"><p style="font-size:13px">备注：原对话提到的 <code>vr-streetview</code> 未核实到公开仓库地址，故不虚构链接；文中给出的 Three.js 全景深度示例 + pano2depth + vr360 + Depth Anything V2 + COLMAP 组合可实现等价链路。</p></div>
-</section>
-</main>
-
-<footer><div class="wrap">
-  世界漫游 3D 地图 · 可行性与制作步骤 ｜ 源码与原始交付物见 <a href="https://github.com/Deeps-Touch/worldwalk-3d-map" target="_blank" rel="noopener">Deeps-Touch/worldwalk-3d-map</a><br>
-  生成日期 2026-12-24 · 全部外链已核实
-</div></footer>
-
-<div class="modal" id="modal">
-  <div class="bar"><span id="mtitle">查看大图</span><div style="display:flex;gap:10px"><a class="btn" id="mdown" download>下载原图</a><button class="close" id="mclose">关闭 ✕</button></div></div>
-  <div class="body"><img id="mimg" alt="放大图"></div>
-</div>
-<button id="top" title="回到顶部">↑</button>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101314">
+<title>WorldWalk · 实景漫游地图</title>
+<meta name="description" content="在地图上探索江西的天际线、街巷与湖畔。拖动 360° 全景，走进 3D 高斯场景，切换同一地点的不同视角。">
+<meta property="og:image" content="https://deeps-touch.github.io/worldwalk-3d-map/media/arrival.webp">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="media/arrival.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="walk.css">
+<script type="importmap">{"imports":{"three":"./vendor/atlas/three.module.min.js","three/addons/postprocessing/Pass.js":"./vendor/atlas/Pass.js"}}</script>
 <script>
-const modal=document.getElementById('modal'), mimg=document.getElementById('mimg'), mtitle=document.getElementById('mtitle'), mdown=document.getElementById('mdown');
-document.querySelectorAll('[data-zoom]').forEach(el=>{
-  el.addEventListener('click',()=>{
-    const src=el.getAttribute('data-zoom');
-    mimg.src=src; mtitle.textContent=el.getAttribute('data-title')||'查看大图';
-    mdown.href=src; mdown.download=src.split('/').pop();
-    modal.classList.add('open'); document.body.style.overflow='hidden';
-  });
-});
-function closeModal(){modal.classList.remove('open');document.body.style.overflow='';mimg.src='';}
-document.getElementById('mclose').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-document.querySelectorAll('.filters button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    const cat=b.dataset.cat;
-    document.querySelectorAll('.lbox').forEach(box=>{box.style.display=(cat==='all'||box.dataset.cat===cat)?'':'none';});
-  });
-});
-const top=document.getElementById('top');
-window.addEventListener('scroll',()=>{top.style.display=window.scrollY>500?'flex':'none';});
-top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+if (/^#(diagrams|workflow|phone-guide|posters|method|links)$/.test(location.hash)) location.replace('guide.html'+location.hash)
 </script>
-</body></html>
+<script type="module" src="app.js"></script>
+</head>
+<body data-page="scene">
+<header>
+  <a class="brand" href="#overview"><img src="mark.svg" alt="">WorldWalk</a>
+  <nav>
+    <button data-tab="scene" aria-current="page"><i data-icon="compass"></i>实景漫游</button>
+    <button data-tab="map"><i data-icon="map"></i>探索地图</button>
+    <button data-tab="gallery"><i data-icon="grid-2x2"></i>场景库</button>
+  </nav>
+  <div class="utilities">
+    <button class="square" data-do="search" title="搜索场景 (/)"><i data-icon="search"></i></button>
+    <button class="square" data-do="saved" title="我的收藏"><i data-icon="bookmark"></i></button>
+    <a class="guide" href="guide.html" aria-label="制作指南"><i data-icon="book-open"></i><span>制作指南</span><i data-icon="arrow-up-right"></i></a>
+  </div>
+</header>
+<main id="scene">
+  <div id="poster"></div>
+  <div id="viewport" aria-label="实景查看器"></div>
+  <div class="shade"></div>
+  <div id="status" hidden role="status"></div>
+  <div class="mini chrome">
+    <button data-do="locate" title="在地图上查看">
+      <img id="miniImg" alt="">
+      <span class="target"></span><span class="miniTitle"><i data-icon="map"></i>地图</span>
+      <i data-icon="maximize-2"></i>
+    </button>
+    <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+  </div>
+  <div class="tools chrome">
+    <button class="dial glass" data-do="reset" title="重置视角 (R)"><span></span></button>
+    <div class="glass zoom">
+      <button data-do="plus" title="放大 (+)"><i data-icon="plus"></i></button>
+      <button data-do="minus" title="缩小 (-)"><i data-icon="minus"></i></button>
+    </div>
+    <button data-do="fullscreen" class="glass" title="进入全屏 (F)"><i data-icon="maximize"></i></button>
+    <button data-do="clean" class="glass" title="隐藏界面 (H)"><i data-icon="eye-off"></i></button>
+  </div>
+  <section class="caption chrome">
+    <div id="place"></div>
+    <div class="headline"><h1 id="title"></h1><span id="type"></span></div>
+    <div class="actions">
+      <button class="pill lime" id="turn" data-do="turn"></button>
+      <button class="pill glass" id="walk" data-do="walk" hidden>步行漫游</button>
+      <button class="pill glass" id="variants" data-do="variants"></button>
+      <button class="round glass" data-do="save" title="收藏此场景"><i data-icon="bookmark"></i></button>
+      <button class="round glass" data-do="share" title="复制分享链接"><i data-icon="share-2"></i></button>
+      <button class="round glass" data-do="info" title="场景信息与相邻点位"><i data-icon="info"></i></button>
+    </div>
+  </section>
+  <section id="rail" class="chrome">
+    <div class="railTop">
+      <h2>精选场景</h2><span id="stepNum"></span>
+      <div class="line"></div>
+      <button data-tab="gallery">查看全部<i data-icon="arrow-up-right"></i></button>
+      <button class="circle" data-do="prev" title="上一个场景 (←)"><i data-icon="chevron-left"></i></button>
+      <button class="circle" data-do="next" title="下一个场景 (→)"><i data-icon="chevron-right"></i></button>
+      <button class="circle" data-do="collapse" title="收起场景栏"><i data-icon="chevron-down"></i></button>
+    </div>
+    <div id="strip"></div>
+  </section>
+  <button class="pill glass" id="restore" data-do="clean" hidden><i data-icon="eye"></i>显示界面</button>
+</main>
+<main id="gallery" hidden>
+  <div class="galleryMain">
+    <div class="gHead"><div><small>WORLDWALK / ATLAS</small><h1>场景库 <span id="count"></span></h1></div>
+      <label><i data-icon="search"></i><input type="search" id="query" aria-label="搜索地点、场景或日期" placeholder="搜索地点、场景或日期"></label>
+    </div>
+    <div class="filters"><div id="kinds"></div><select id="cities" aria-label="选择城市"></select><button id="onlySaved" class="pill" data-do="only"><i data-icon="bookmark"></i>我的收藏</button></div>
+    <div id="grid"></div>
+  </div>
+</main>
+<main id="map" hidden>
+  <div id="geo"></div>
+  <aside id="mapList">
+    <div class="mapTop"><h2>探索地图</h2><button class="square" data-do="toggleMap" title="收起场景列表"><i data-icon="panel-left-close"></i></button></div>
+    <div id="points"></div>
+  </aside>
+  <button id="showMap" class="pill glass" data-do="toggleMap"><i data-icon="panel-left-open"></i>场景列表</button>
+  <div id="mapActions">
+    <button class="pill glass" data-map="globe"><i data-icon="globe"></i>地球</button>
+    <button class="pill glass" data-map="all"><i data-icon="scan"></i>全部点位</button>
+    <button class="pill glass" data-map="city"><i data-icon="boxes"></i>3D 城市</button>
+  </div>
+  <div class="tools">
+    <button class="glass" data-map="focus" title="定位当前场景"><i data-icon="locate-fixed"></i></button>
+    <div class="glass zoom"><button data-map="in" title="放大"><i data-icon="plus"></i></button><button data-map="out" title="缩小"><i data-icon="minus"></i></button></div>
+  </div>
+  <button id="enter" class="pill lime" data-do="enter"></button>
+</main>
+<dialog id="popup"><div class="popHead"><h2></h2><button class="square" data-do="close" title="关闭"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<noscript>互动地图需要启用 JavaScript。<a href="guide.html">阅读原版制作指南</a></noscript>
+</body>
+</html>

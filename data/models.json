@@ -1,0 +1,360 @@
+{
+  "manshanyao-v12": {
+    "id": "manshanyao-v12",
+    "title": "缦山谣 · 环绕与露台漫游",
+    "variant": "v1.2",
+    "series": "Mini 3 无人机",
+    "type": "splat",
+    "pair": "manshanyao-v10",
+    "noPose": true,
+    "description": "仅使用 Mini 3 的定时照片、视频帧与四组全景分片独立重建。适合观察屋顶、阶梯与营地全貌，近地细节有限。近景枝叶和桌椅可能模糊。下方原件链接为完整漫游视频。",
+    "date": "2026-12-27",
+    "place": "南昌 · 缦山谣城市营地酒馆",
+    "location": [
+      28.662546,
+      115.8681473
+    ],
+    "target": [
+      -31.41215,
+      2.92955,
+      6.04672
+    ],
+    "views": [
+      {
+        "name": "正面",
+        "eye": [
+          -38.08914,
+          25.95374,
+          54.91529
+        ],
+        "target": [
+          -31.41215,
+          2.92955,
+          6.04672
+        ],
+        "image": "media/manshanyao-v12/0.webp"
+      },
+      {
+        "name": "东侧",
+        "eye": [
+          2.0,
+          22.0,
+          40.0
+        ],
+        "target": [
+          -27.0,
+          3.5,
+          5.0
+        ],
+        "image": "media/manshanyao-v12/1.webp"
+      },
+      {
+        "name": "西侧",
+        "eye": [
+          -84.83033,
+          36.41483,
+          19.06306
+        ],
+        "target": [
+          -43.72658,
+          4.0329,
+          1.69763
+        ],
+        "image": "media/manshanyao-v12/2.webp"
+      },
+      {
+        "name": "屋顶",
+        "eye": [
+          -55.98206,
+          41.50443,
+          -40.86736
+        ],
+        "target": [
+          -45.11632,
+          3.9927,
+          -1.15653
+        ],
+        "image": "media/manshanyao-v12/3.webp"
+      },
+      {
+        "name": "露台俯瞰",
+        "eye": [
+          -30.29856,
+          30.39113,
+          29.03289
+        ],
+        "target": [
+          -35.76052,
+          5.00393,
+          8.16997
+        ],
+        "image": "media/manshanyao-v12/4.webp"
+      }
+    ],
+    "fov": 48,
+    "sky": "media/3d/manshanyao-v12/sky.webp",
+    "transform": {
+      "scale": 69.26771698290592,
+      "position": [
+        -0.002229,
+        -0.0074544,
+        7.7e-05
+      ],
+      "quat": [
+        -0.7070070607,
+        0.0006964877,
+        0.0006387188,
+        0.7072058562
+      ]
+    },
+    "src": "https://deeps-touch.github.io/splat-atlas/media/manshanyao-v12/full.sog",
+    "srcBytes": 26312330,
+    "count": 1579998,
+    "lite": "media/3d/manshanyao-v12/mobile.sog",
+    "liteBytes": 10024475,
+    "liteCount": 625000,
+    "cover": "media/3d/manshanyao-v12/cover.webp",
+    "thumbnail": "media/3d/manshanyao-v12/0.webp",
+    "short": "无人机",
+    "preview": "https://deeps-touch.github.io/splat-atlas/media/manshanyao-v12/preview.mp4",
+    "previewBytes": 4518094,
+    "original": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.2.mp4",
+    "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.2.ply",
+    "filename": "缦山谣_环绕与露台漫游v1.2.ply",
+    "bytes": 259120692
+  },
+  "guitar-699": {
+    "id": "guitar-699",
+    "type": "splat",
+    "title": "699 电吉他",
+    "series": "Mini 3 · 夜间航拍",
+    "short": "电吉他",
+    "variant": "3DGS",
+    "pair": "guitar-pano58",
+    "noPose": true,
+    "date": "2026-12-27",
+    "time": "00:18",
+    "description": "航拍实景以琴身正面为主。左右拖动查看正面弧线，步行模式为低机位外推，背后与近地细节缺少实拍覆盖。上方可切换两处全景。",
+    "place": "南昌 · 699",
+    "location": [
+      28.6706873,
+      115.9368749
+    ],
+    "src": "https://deeps-touch.github.io/splat-atlas/media/guitar-699/full.sog",
+    "srcBytes": 8471771,
+    "count": 604233,
+    "cover": "media/3d/guitar-699/cover.webp",
+    "bg": "#0e111a",
+    "walk": "media/3d/guitar-699/walk.json",
+    "fov": 62,
+    "arc": true,
+    "target": [
+      0,
+      16.2,
+      0
+    ],
+    "views": [
+      {
+        "name": "正面",
+        "eye": [
+          4,
+          24,
+          43
+        ]
+      },
+      {
+        "name": "左侧",
+        "eye": [
+          -21,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "右侧",
+        "eye": [
+          21,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "高位",
+        "eye": [
+          0,
+          37,
+          37
+        ]
+      }
+    ],
+    "lite": "media/3d/guitar-699/mobile.sog",
+    "liteCount": 250000,
+    "liteBytes": 3333652,
+    "preview": "https://deeps-touch.github.io/splat-atlas/media/guitar-699/preview.mp4",
+    "previewBytes": 3181515
+  },
+  "torch-v11": {
+    "id": "torch-v11",
+    "title": "火炬广场主建筑",
+    "variant": "V1.1.1",
+    "series": "暮色柱廊 · 中央云层修正",
+    "type": "splat",
+    "pair": "torch-v10",
+    "description": "保留 V1.0 的楼体、柱廊与树木，仅调整广场中央上方的低云。场景尺寸以台阶高度估算，碰撞范围经过简化。",
+    "date": "2026-12-26",
+    "place": "南昌 · 火炬广场",
+    "location": [
+      28.6910533,
+      115.9441187
+    ],
+    "target": [
+      -0.825,
+      4.356,
+      -0.33
+    ],
+    "views": [
+      {
+        "name": "全景",
+        "eye": [
+          -13.53,
+          12.111,
+          21.45
+        ],
+        "target": [
+          -0.825,
+          4.356,
+          -0.33
+        ]
+      },
+      {
+        "name": "柱廊",
+        "eye": [
+          -11.88,
+          3.4485,
+          7.095
+        ],
+        "target": [
+          -5.115,
+          6.006,
+          -5.445
+        ]
+      },
+      {
+        "name": "阶前",
+        "eye": [
+          -2.475,
+          1.9635,
+          3.96
+        ],
+        "target": [
+          9.24,
+          4.686,
+          -1.32
+        ]
+      },
+      {
+        "name": "俯瞰",
+        "eye": [
+          -1.65,
+          29.436,
+          -0.825
+        ],
+        "target": [
+          -2.475,
+          4.686,
+          1.65
+        ]
+      }
+    ],
+    "fov": 51,
+    "walk": "media/3d/torch-v11/walk.json",
+    "bg": "#9eb3cc",
+    "src": "https://deeps-touch.github.io/splat-atlas/media/torch-v11/full.sog",
+    "srcBytes": 47640950,
+    "cover": "media/3d/torch-v11/cover.webp",
+    "short": "修正版",
+    "count": 2999661,
+    "liteCount": 1340000,
+    "transform": {
+      "scale": 16.5,
+      "position": [
+        0,
+        3.036,
+        0
+      ],
+      "rotate": [
+        -1.5707963267948966,
+        0,
+        0
+      ]
+    },
+    "lite": "media/3d/torch-v11/mobile.sog",
+    "liteBytes": 16742670
+  },
+  "guitar-mesh": {
+    "id": "guitar-mesh",
+    "type": "model",
+    "title": "699 电吉他",
+    "series": "Mini 3 · 结构示意",
+    "short": "街景",
+    "variant": "近地建模",
+    "pair": "guitar-699",
+    "noPose": true,
+    "date": "2026-12-27",
+    "time": "00:18",
+    "description": "依据航拍影像制作的近地漫游模型。琴身、铺装、商铺与花坛为近似几何，周边远景经简化。点击步行可走近琴身。",
+    "place": "南昌 · 699",
+    "location": [
+      28.6706873,
+      115.9368749
+    ],
+    "src": "media/3d/guitar-mesh/main.glb",
+    "srcBytes": 4693084,
+    "cover": "media/3d/guitar-mesh/cover.webp",
+    "bg": "#0e111a",
+    "walk": "media/3d/guitar-mesh/walk.json",
+    "fov": 62,
+    "arc": true,
+    "target": [
+      0,
+      16.2,
+      0
+    ],
+    "views": [
+      {
+        "name": "正面",
+        "eye": [
+          4,
+          24,
+          43
+        ]
+      },
+      {
+        "name": "左侧",
+        "eye": [
+          -21,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "右侧",
+        "eye": [
+          21,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "高位",
+        "eye": [
+          0,
+          37,
+          37
+        ]
+      }
+    ],
+    "preview": "https://deeps-touch.github.io/splat-atlas/media/guitar-mesh/preview.mp4",
+    "previewBytes": 7021532
+  }
+}

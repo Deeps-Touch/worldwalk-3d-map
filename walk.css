@@ -1,0 +1,72 @@
+/* The controls scale with the viewer, including when embedded in a narrow pane. */
+.ww3d { container-type: inline-size; isolation: isolate; }
+.ww3d > canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.ww3d > canvas:active { cursor: grabbing; }
+.walkHud[hidden] { display: none !important; }
+.walkHud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 12px max(16px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  user-select: none;
+  color: white;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+.walkHint, .walkTools, .walkStick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 32px;
+  border: 1px solid #ffffff40;
+  background: #10161bd9;
+  box-shadow: 0 5px 24px #0002;
+  backdrop-filter: blur(14px);
+}
+.walkHint { padding: 9px 15px; }
+.walkHint small { display: none; }
+.walkTools { padding: 4px; }
+.walkTools button, .walkStick { pointer-events: auto; touch-action: none; }
+.walkTools button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 24px;
+  white-space: nowrap;
+}
+.walkTools button:hover { background: #ffffff2b; }
+.walkTools button:last-child { color: #131b21; background: white; }
+.walkStick { display: none; width: 96px; height: 96px; border-radius: 50%; background: #16191970; }
+.walkStick i { width: 36px; height: 36px; border-radius: 50%; background: white; box-shadow: 0 2px 12px #0003; }
+@media (pointer: coarse), (max-width: 720px) {
+  .walkHud { align-items: flex-start; }
+  .walkHint span { display: none; }
+  .walkHint small { display: block; }
+  .walkHint { padding: 7px; }
+  .walkStick { display: flex; }
+  .walkTools {
+    position: absolute;
+    right: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+  }
+  .walkTools button { padding: 11px 10px; }
+  .walkTools button:last-child { grid-column: 1/-1; }
+}
+@container (max-width: 380px) {
+  .walkHint span { max-width: 235px; text-align: center; }
+  .walkTools button { padding-inline: 8px; }
+}
+@media (max-height: 400px) { .walkHint { display: none; } }
